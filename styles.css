@@ -840,3 +840,63 @@ body {
   background: rgba(0, 0, 0, 0.25);
   margin: 0 2px;
 }
+@media (max-width: 900px) {
+  html,
+  body {
+    width: 100vw;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  #desktop-stage,
+  .desktop-scale-stage {
+    position: relative;
+    top: 0;
+    left: 0;
+    transform-origin: top left;
+    pointer-events: auto;
+  }
+
+  /* Keep the invite gate clickable above everything */
+  .invite-overlay {
+    z-index: 10000;
+    pointer-events: auto;
+  }
+
+  .invite-overlay * {
+    pointer-events: auto;
+  }
+
+  .window {
+    max-width: 92vw;
+    max-height: 72dvh;
+    pointer-events: auto;
+  }
+
+  .chatroom-layout,
+  .finder-layout,
+  .mail-layout,
+  .notes-layout,
+  .browser-body {
+    max-width: 100%;
+    overflow: auto;
+  }
+
+  .dock-wrapper {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    transform: none;
+    max-width: 100vw;
+    pointer-events: none;
+  }
+
+  .dock {
+    max-width: calc(100vw - 16px);
+    overflow-x: auto;
+    pointer-events: auto;
+  }
+}

@@ -1800,3 +1800,41 @@ document.addEventListener('DOMContentLoaded', () => {
 if (item.note) {
   openOrCreateNote(item.note, item.text || '');
 }
+(() => {
+  'use strict';
+
+  const DESIGN_WIDTH = 1280;
+
+  function fitMobileDesktop() {
+    const stage =
+      document.getElementById('desktop-stage') ||
+      document.querySelector('.desktop-scale-stage') ||
+      document.querySelector('.desktop');
+    if (!stage) return;
+
+    if (window.innerWidth > 900) {
+      stage.style.width = '';
+      stage.style.height = '';
+      stage.style.transform = '';
+      stage.style.transformOrigin = '';
+      return;
+    }
+
+    const scale = window.innerWidth / DESIGN_WIDTH;
+    const heightNeeded = Math.ceil(window.innerHeight / scale);
+
+    stage.style.width = `${DESIGN_WIDTH}px`;
+    stage.style.height = `${heightNeeded}px`;
+    stage.style.transformOrigin = 'top left';
+    stage.style.transform = `scale(${scale})`;
+  }
+
+  window.addEventListener('resize', fitMobileDesktop, { passive: true });
+  window.addEventListener('orientationchange', fitMobileDesktop, { passive: true });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fitMobileDesktop, { once: true });
+  } else {
+    fitMobileDesktop();
+  }
+})();
