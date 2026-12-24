@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elise's Desktop — Mac OS X Panther (2004)</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- 1. FIRST SCREEN: Chat Invitation Overlay -->
+    <div class="invite-overlay" id="invite-overlay">
+      <div class="invite-card">
+        <div class="titlebar">
+          <div class="traffic-lights">
+            <span class="tl close"></span>
+            <span class="tl min"></span>
+            <span class="tl max"></span>
+          </div>
+          <div class="title">Invitation to "Lion's Private Chat"</div>
+        </div>
+        <div class="invite-body">
+          <div class="invite-header">
+            <div style="font-size: 24px">💬</div>
+            <h2>Chat Invitation from "99per_cent_Angel"</h2>
+          </div>
+          <label class="field-label">Message:</label>
+          <div class="inset-box message-box">Bitch stop leaving.</div>
+          <label class="field-label">Chat Room Name:</label>
+          <div class="inset-box">Lion's Private Chat</div>
+          <label class="field-label">Received at:</label>
+          <div class="inset-box">10/31/04 5:34:27 PM</div>
+          <div class="invite-actions">
+            <div class="left-btns">
+              <button
+                class="aqua-btn"
+                type="button"
+                onclick="alert('Screen Name: 99per_cent_Angel\nStatus: Online')"
+              >
+                Info
+              </button>
+            </div>
+            <div class="right-btns">
+              <button class="aqua-btn" type="button" id="btn-decline">
+                Decline ✕
+              </button>
+              <button class="aqua-btn primary" type="button" id="btn-accept">
+                Accept ✓
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Menu Bar -->
+    <header class="menubar">
+      <div class="menubar-left">
+        <span style="font-size: 15px"></span>
+        <strong id="active-app-name">AIM</strong>
+        <span>File</span>
+        <span>Edit</span>
+        <span>View</span>
+        <span>Window</span>
+        <span>Help</span>
+      </div>
+      <div class="menubar-right">
+        <span>Elise Zakaria</span>
+        <span id="menubar-clock">Sun Oct 31 &nbsp;5:34 PM</span>
+      </div>
+    </header>
+
+    <!-- Desktop -->
+    <main class="desktop">
+      <section
+        id="win-docviewer"
+        class="window hidden"
+        style="width: 440px; height: 300px; top: 110px; left: 260px"
+      >
+        <div class="titlebar" data-drag="win-docviewer">
+          <div class="traffic-lights">
+            <button
+              type="button"
+              class="tl close"
+              data-close="win-docviewer"
+              aria-label="Close"
+            ></button>
+            <span class="tl min"></span>
+            <span class="tl max"></span>
+          </div>
+          <div id="docviewer-title" class="title">Document — Preview</div>
+        </div>
+        <div id="docviewer-body" class="docviewer-body"></div>
+      </section>
+
+      <!-- Right-side Aqua SVG Desktop Icons -->
+      <div class="desktop-icons">
+        <button class="desktop-icon" type="button" data-open="win-chatroom">
+          <svg class="icon-img" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="aimBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffe55c" />
+                <stop offset="100%" stop-color="#e69d00" />
+              </linearGradient>
+            </defs>
+            <circle
+              cx="32"
+              cy="14"
+              r="6"
+              fill="url(#aimBg)"
+              stroke="#8a5a00"
+              stroke-width="1.5"
+            />
+            <path
+              d="M22 25 l10-5 10 4 7 9-4 3-5-6-4 10 10 15-5 2-9-13-6 7-4 10-5-2 5-12 7-8-2-9-5 4-4-3z"
+              fill="url(#aimBg)"
+              stroke="#8a5a00"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>AIM Chat</span>
+        </button>
+
+        <button class="desktop-icon" type="button" data-open="win-finder">
+          <svg class="icon-img" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="screenGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#64a4eb" />
+                <stop offset="100%" stop-color="#1e4e8c" />
+              </linearGradient>
+            </defs>
+            <rect
+              x="8"
+              y="10"
+              width="48"
+              height="34"
+              rx="4"
+              fill="#d9e4f1"
+              stroke="#5d6f82"
+              stroke-width="2"
+            />
+            <rect
+              x="12"
+              y="14"
+              width="40"
+              height="26"
+              rx="2"
+              fill="url(#screenGrad)"
+            />
+            <path
+              d="M24 44 h16 l4 8 H20 z"
+              fill="#b7c4d4"
+              stroke="#5d6f82"
+              stroke-width="1.5"
+            />
+            <rect x="16" y="52" width="32" height="3" rx="1.5" fill="#7d8b9c" />
+          </svg>
+          <span>Elise's Mac</span>
+        </button>
+
+        <button class="desktop-icon" type="button" data-open="win-mail">
+          <svg class="icon-img" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="mailGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#7ec0ff" />
+                <stop offset="100%" stop-color="#2b7de9" />
+              </linearGradient>
+            </defs>
+            <rect
+              x="8"
+              y="14"
+              width="48"
+              height="36"
+              rx="3"
+              fill="#ffffff"
+              stroke="#7c8898"
+              stroke-width="2"
+            />
+            <rect x="12" y="18" width="40" height="28" fill="url(#mailGrad)" />
+            <path
+              d="M12 18 l20 16 20-16"
+              fill="none"
+              stroke="#fff"
+              stroke-width="2.5"
+            />
+            <rect
+              x="40"
+              y="20"
+              width="9"
+              height="11"
+              fill="#ff5f56"
+              opacity="0.9"
+            />
+          </svg>
+          <span>Mail</span>
+        </button>
+
+        <button class="desktop-icon" type="button" data-open="win-photobooth">
+          <svg class="icon-img" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="camGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f1f5f9" />
+                <stop offset="100%" stop-color="#94a3b8" />
+              </linearGradient>
+            </defs>
+            <rect
+              x="8"
+              y="18"
+              width="48"
+              height="32"
+              rx="6"
+              fill="url(#camGrad)"
+              stroke="#525d69"
+              stroke-width="2"
+            />
+            <rect
+              x="22"
+              y="12"
+              width="20"
+              height="6"
+              rx="2"
+              fill="#cbd5e1"
+              stroke="#525d69"
+              stroke-width="1.5"
+            />
+            <circle
+              cx="32"
+              cy="34"
+              r="11"
+              fill="#1e293b"
+              stroke="#cbd5e1"
+              stroke-width="2"
+            />
+            <circle cx="32" cy="34" r="6" fill="#3b82f6" />
+            <circle cx="29.5" cy="31.5" r="2" fill="#ffffff" opacity="0.8" />
+            <circle cx="48" cy="25" r="2.5" fill="#ef4444" />
+          </svg>
+          <span>Photo Booth</span>
+        </button>
+
+        <button class="desktop-icon" type="button" data-open="win-notes">
+          <svg class="icon-img" viewBox="0 0 64 64" aria-hidden="true">
+            <rect
+              x="12"
+              y="8"
+              width="40"
+              height="48"
+              rx="3"
+              fill="#fffdf0"
+              stroke="#7c8898"
+              stroke-width="2"
+            />
+            <line
+              x1="18"
+              y1="20"
+              x2="46"
+              y2="20"
+              stroke="#94a3b8"
+              stroke-width="2"
+            />
+            <line
+              x1="18"
+              y1="28"
+              x2="46"
+              y2="28"
+              stroke="#94a3b8"
+              stroke-width="2"
+            />
+            <line
+              x1="18"
+              y1="36"
+              x2="42"
+              y2="36"
+              stroke="#94a3b8"
+              stroke-width="2"
+            />
+            <line
+              x1="18"
+              y1="44"
+              x2="36"
+              y2="44"
+              stroke="#94a3b8"
+              stroke-width="2"
+            />
+          </svg>
+          <span>notes.txt</span>
+        </button>
+
+        <button class="desktop-icon" type="button" data-open="win-music">
+          <svg class="icon-img" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="itunesGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8be9fd" />
+                <stop offset="100%" stop-color="#2b7de9" />
+              </linearGradient>
+            </defs>
+            <circle
+              cx="32"
+              cy="32"
+              r="22"
+              fill="url(#itunesGrad)"
+              stroke="#1e4e8c"
+              stroke-width="2"
+            />
+            <path
+              d="M27 42 V22 l15-3 v17"
+              fill="none"
+              stroke="#ffffff"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="24" cy="42" r="4" fill="#ffffff" />
+            <circle cx="39" cy="37" r="4" fill="#ffffff" />
+          </svg>
+          <span>iTunes</span>
+        </button>
+      </div>
+
+      <!-- AIM Group Chat -->
+      <section
+        class="window hidden"
+        id="win-chatroom"
+        style="top: 36px; left: 48px; width: 620px; z-index: 40"
+      >
+        <div class="titlebar" data-drag="win-chatroom">
+          <div class="traffic-lights">
+            <button
+              class="tl close"
+              type="button"
+              data-close="win-chatroom"
+            ></button>
+            <button class="tl min" type="button"></button>
+            <button class="tl max" type="button"></button>
+          </div>
+          <div class="title">AIM — Lion's Private Chat</div>
+        </div>
+        <div class="chatroom-layout">
+          <aside class="buddy-list">
+            <div class="buddy-item self">SainT_cumsALOT666</div>
+            <div class="buddy-item">SeNdKaTiENuDeZ6969</div>
+            <div class="buddy-item">xxRoxxyR0ar</div>
+            <div class="buddy-item">itsBaiLy</div>
+            <div class="buddy-item">lilMischaFan2</div>
+            <div class="buddy-item">GoslingsGurrrl</div>
+            <div class="buddy-item">H0tchicN1ch</div>
+            <div class="buddy-item">AmyFromTheBl0ck</div>
+            <div class="buddy-item">itsBriTny</div>
+            <div class="buddy-item">lilballetbaby</div>
+            <div class="buddy-item">99per_cent_Angel</div>
+          </aside>
+          <div class="chat-main">
+            <div class="chat-log" id="chat-log">
+              <p>
+                <span class="sn blue">itsBriTny:</span> Grace told me, she gives
+                her toughest challenges to her sexiest warriors
+              </p>
+              <p>
+                <span class="sn purple">SeNdKaTiENuDeZ6969:</span> y'all need a
+                hobby
+              </p>
+              <p>
+                <span class="sn teal">lilMischaFan2:</span> She is sendin us
+                signs
+              </p>
+              <p><span class="sn teal">lilMischaFan2:</span> !!!</p>
+              <p>
+                <span class="sn teal">lilMischaFan2:</span> WE NEED 2 HELP HER!
+              </p>
+              <p><span class="sn pink">lilballetbaby:</span> OMG u guys...</p>
+              <p>
+                <span class="sn pink">lilballetbaby:</span>
+                <em>I feel her presence. I think she's here!</em>
+              </p>
+              <p><span class="sn blue">itsBriTny:</span> thats not funny</p>
+              <p>
+                <span class="sn navy">GoslingsGurrrrl:</span> Nooo! If I c her
+                ima piss myself
+              </p>
+              <p>
+                <span class="sn purple">SeNdKaTiENuDeZ6969:</span> U GUYS SOUND
+                INSANE
+              </p>
+              <p class="system-msg">amazzzingGrace has entered the room.</p>
+            </div>
+            <form class="chat-input-row" id="chat-form">
+              <input
+                type="text"
+                id="chat-input"
+                placeholder="Send a message as SainT_cumsALOT666..."
+                autocomplete="off"
+              />
+              <button type="submit" class="aqua-btn primary">Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- AIM Private Message (DM) -->
+      <section
+        class="window hidden"
+        id="win-dm"
+        style="top: 100px; left: 320px; width: 380px; z-index: 45"
+      >
+        <div class="titlebar" data-drag="win-dm">
+          <div class="traffic-lights">
+            <button class="tl close" type="button" data-close="win-dm"></button>
+            <button class="tl min" type="button"></button>
+            <button class="tl max" type="button"></button>
+          </div>
+          <div class="title" id="dm-title">Instant Message</div>
+        </div>
+        <div class="chat-main" style="height: 270px">
+          <div class="chat-log" id="dm-log"></div>
+          <form class="chat-input-row" id="dm-form">
+            <input
+              type="text"
+              id="dm-input"
+              placeholder="Send a private message..."
+              autocomplete="off"
+            />
+            <button type="submit" class="aqua-btn primary">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Finder -->
+      <section
+        class="window hidden"
+        id="win-finder"
+        style="top: 64px; left: 160px; width: 540px; height: 320px; z-index: 30"
+      >
+        <div class="titlebar" data-drag="win-finder">
+          <div class="traffic-lights">
+            <button
+              class="tl close"
+              type="button"
+              data-close="win-finder"
+            ></button>
+            <button class="tl min" type="button"></button>
+            <button class="tl max" type="button"></button>
+          </div>
+          <div class="title" id="finder-title">Documents</div>
+        </div>
+        <div class="finder-layout">
+          <aside class="finder-sidebar">
+            <div class="sb-item active" data-folder="documents">
+              📄 Documents
+            </div>
+            <div class="sb-item" data-folder="pictures">🖼️ Pictures</div>
+            <div class="sb-item" data-folder="trash">🗑️ Trash</div>
+          </aside>
+          <div class="finder-content" id="finder-grid"></div>
+        </div>
+        <div class="finder-statusbar" id="finder-status">
+          4 items, 22.2 GB available
+        </div>
+      </section>
+
+      <!-- Mail -->
+      <section
+        class="window hidden"
+        id="win-mail"
+        style="top: 80px; left: 80px; width: 420px; height: 300px; z-index: 32"
+      >
+        <div class="titlebar" data-drag="win-mail">
+          <div class="traffic-lights">
+            <button
+              class="tl close"
+              type="button"
+              data-close="win-mail"
+            ></button>
+            <button class="tl min" type="button"></button>
+            <button class="tl max" type="button"></button>
+          </div>
+          <div class="title">Inbox — Elise's Mail</div>
+        </div>
+        <div class="mail-layout">
+          <div class="mail-list" id="mail-list"></div>
+          <div class="mail-reader" id="mail-reader"></div>
+        </div>
+      </section>
+
+      <!-- Safari Browser -->
+      <section
+        class="window hidden"
+        id="win-browser"
+        style="top: 72px; left: 140px; width: 600px; height: 380px; z-index: 42"
+      >
+        <div class="titlebar" data-drag="win-browser">
+          <div class="traffic-lights">
+            <button
+              class="tl close"
+              type="button"
+              data-close="win-browser"
+            ></button>
+            <button class="tl min" type="button"></button>
+            <button class="tl max" type="button"></button>
+          </div>
+          <div class="title" id="browser-title">Safari — Sherlock Search</div>
+        </div>
+        <div class="browser-toolbar">
+          <button type="button" class="aqua-btn" id="browser-back">◀</button>
+          <button type="button" class="aqua-btn" id="browser-forward">▶</button>
+          <form class="browser-url-form" id="browser-form">
+            <input
+              type="text"
+              id="browser-url"
+              placeholder="Search or enter address (e.g. snapshot 11, lion chat)..."
+              autocomplete="off"
+            />
+            <button type="submit" class="aqua-btn primary">Go</button>
+          </form>
+          <button type="button" class="aqua-btn" id="browser-history-toggle">
+            History
+          </button>
+        </div>
+        <div class="browser-body">
+          <aside class="browser-history" id="browser-history-panel">
+            <div class="browser-history-head">
+              <strong>History</strong>
+              <button type="button" class="aqua-btn" id="browser-clear-history">
+                Clear
+              </button>
+            </div>
+            <div id="browser-history-list"></div>
+          </aside>
+          <div class="browser-viewport" id="browser-viewport"></div>
+        </div>
+      </section>
+
+      <!-- Photo Booth -->
+      <section
+        class="window hidden"
+        id="win-photobooth"
+        style="top: 90px; left: 220px; width: 460px; z-index: 34"
+      >
+        <div class="titlebar" data-drag="win-photobooth">
+          <div class="traffic-lights">
+            <button
+              class="tl close"
+              type="button"
+              data-close="win-photobooth"
+            ></button>
+            <button class="tl min" type="button"></button>
+            <button class="tl max" type="button"></button>
+          </div>
+          <div class="title">Photo Booth</div>
+        </div>
+        <div class="photobooth-body">
+          <div class="pb-preview">
+            <video id="pb-video" autoplay playsinline muted></video>
+            <img id="pb-main-img" class="hidden" alt="Photo Booth snapshot" />
+            <canvas id="pb-canvas" class="hidden"></canvas>
+          </div>
+
+          <div class="pb-controls">
+            <button type="button" class="aqua-btn primary" id="pb-snap-btn">
+              Take Snapshot
+            </button>
+            <button type="button" class="aqua-btn" id="pb-live-btn">
+              Live Camera
+            </button>
+          </div>
+
+          <div class="pb-strip" id="pb-strip">
+            <div
+              class="pb-thumb"
+              data-src="https://i.pinimg.com/736x/5f/26/9f/5f269f12e9c8e2ac7e690715ea44c8bf.jpg"
+            >
+              <img
+                src="https://i.pinimg.com/736x/5f/26/9f/5f269f12e9c8e2ac7e690715ea44c8bf.jpg"
+                alt="143"
+              /><span>143</span>
+            </div>
+            <div
+              class="pb-thumb"
+              data-src="https://i.pinimg.com/736x/13/b3/56/13b3565456e4a4f2ed3ef18493869105.jpg"
+            >
+              <img
+                src="https://i.pinimg.com/736x/13/b3/56/13b3565456e4a4f2ed3ef18493869105.jpg"
+                alt="142"
+              /><span>142</span>
+            </div>
+            <div
+              class="pb-thumb"
+              data-src="https://i.pinimg.com/1200x/0e/cb/3c/0ecb3c6fdb4e3c31460099d819f21eef.jpg"
+            >
+              <img
+                src="https://i.pinimg.com/1200x/0e/cb/3c/0ecb3c6fdb4e3c31460099d819f21eef.jpg"
+                alt="141"
+              /><span>141</span>
+            </div>
+            <div
+              class="pb-thumb"
+              data-src="https://i.pinimg.com/736x/7f/67/84/7f678405519e3ffd19b00145d70decb6.jpg"
+            >
+              <img
+                src="https://i.pinimg.com/736x/7f/67/84/7f678405519e3ffd19b00145d70decb6.jpg"
+                alt="140"
+              /><span>140</span>
+            </div>
+            <div
+              class="pb-thumb"
+              data-src="https://i.pinimg.com/736x/a9/39/86/a93986d4d2a907a0ecca9bbda8bc0faa.jpg"
+            >
+              <img
+                src="https://i.pinimg.com/736x/a9/39/86/a93986d4d2a907a0ecca9bbda8bc0faa.jpg"
+                alt="139"
+              /><span>139</span>
+            </div>
+            <div
+              class="pb-thumb"
+              data-src="https://i.pinimg.com/originals/08/45/fd/0845fd4427937d2530da561f44708f10.gif"
+            >
+              <img
+                src="https://i.pinimg.com/originals/08/45/fd/0845fd4427937d2530da561f44708f10.gif"
+                alt="11"
+              /><span>11</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Preview (independent floating window) -->
+      <section
+        class="window hidden"
+        id="win-preview"
+        style="top: 84px; left: 240px; width: 480px; z-index: 48"
+      >
+        <div class="titlebar" data-drag="win-preview">
+          <div class="traffic-lights">
+            <button
+              class="tl close"
+              type="button"
+              data-close="win-preview"
+            ></button>
+            <button class="tl min" type="button"></button>
+            <button class="tl max" type="button"></button>
+          </div>
+          <div class="title" id="preview-title">Preview</div>
+        </div>
+        <div class="preview-body">
+          <img id="preview-img" alt="Preview" />
+        </div>
+      </section>
+
+      <!-- Notes (Multi-note TextEdit) -->
+      <section
+        class="window hidden"
+        id="win-notes"
+        style="top: 110px; left: 220px; width: 520px; height: 300px; z-index: 36"
+      >
+        <div class="titlebar" data-drag="win-notes">
+          <div class="traffic-lights">
+            <button
+              class="tl close"
+              type="button"
+              data-close="win-notes"
+            ></button>
+            <button class="tl min" type="button"></button>
+            <button class="tl max" type="button"></button>
+          </div>
+          <div class="title" id="notes-title">notes.txt — TextEdit</div>
+        </div>
+        <div class="notes-layout">
+          <aside class="notes-sidebar">
+            <button
+              type="button"
+              class="aqua-btn notes-new-btn"
+              id="notes-new-btn"
+            >
+              + New Note
+            </button>
+            <div class="notes-list" id="notes-list"></div>
+          </aside>
+          <textarea
+            class="notes-area"
+            id="notes-area"
+            spellcheck="false"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- iTunes / Music Station -->
+      <section
+        class="window hidden"
+        id="win-music"
+        style="top: 120px; left: 190px; width: 420px; z-index: 38"
+      >
+        <div class="titlebar" data-drag="win-music">
+          <div class="traffic-lights">
+            <button
+              class="tl close"
+              type="button"
+              data-close="win-music"
+            ></button>
+            <button class="tl min" type="button"></button>
+            <button class="tl max" type="button"></button>
+          </div>
+          <div class="title">iTunes — Elise's Station</div>
+        </div>
+        <div class="music-body">
+          <div class="music-now-playing">
+            <strong id="music-title">Select a track</strong>
+            <span id="music-artist">2004 Station</span>
+          </div>
+          <div class="music-controls">
+            <button type="button" class="aqua-btn" id="music-prev">⏮</button>
+            <button type="button" class="aqua-btn primary" id="music-play">
+              Play
+            </button>
+            <button type="button" class="aqua-btn" id="music-next">⏭</button>
+          </div>
+          <div class="music-playlist" id="music-playlist"></div>
+          <audio id="music-audio" preload="metadata"></audio>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Dock with Aqua SVG Icons -->
+    <footer class="dock-wrapper">
+      <div class="dock">
+        <button
+          class="dock-item"
+          type="button"
+          data-open="win-finder"
+          title="Finder"
+        >
+          <svg class="dock-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <rect
+              x="6"
+              y="8"
+              width="52"
+              height="48"
+              rx="8"
+              fill="#5da9f6"
+              stroke="#1e5fa3"
+              stroke-width="2"
+            />
+            <path
+              d="M32 8 h18 a8 8 0 0 1 8 8 v32 a8 8 0 0 1 -8 8 H32 z"
+              fill="#e6f2ff"
+            />
+            <circle cx="22" cy="26" r="3" fill="#1e293b" />
+            <circle cx="42" cy="26" r="3" fill="#1e293b" />
+            <path
+              d="M32 18 v18 h-4"
+              fill="none"
+              stroke="#1e293b"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M20 40 q12 10 24 0"
+              fill="none"
+              stroke="#1e293b"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+
+        <button
+          class="dock-item"
+          type="button"
+          data-open="win-mail"
+          title="Mail"
+        >
+          <svg class="dock-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <rect
+              x="6"
+              y="14"
+              width="52"
+              height="36"
+              rx="4"
+              fill="#ffffff"
+              stroke="#7c8898"
+              stroke-width="2"
+            />
+            <rect x="10" y="18" width="44" height="28" fill="#2b7de9" />
+            <path
+              d="M10 18 l22 16 22-16"
+              fill="none"
+              stroke="#fff"
+              stroke-width="2.5"
+            />
+          </svg>
+        </button>
+
+        <button
+          class="dock-item"
+          type="button"
+          data-open="win-chatroom"
+          title="AIM Chat"
+        >
+          <div class="dock-icon-wrap">
+            <svg class="dock-icon" viewBox="0 0 64 64" aria-hidden="true">
+              <circle
+                cx="32"
+                cy="14"
+                r="6"
+                fill="#ffc800"
+                stroke="#8a5a00"
+                stroke-width="1.5"
+              />
+              <path
+                d="M22 25 l10-5 10 4 7 9-4 3-5-6-4 10 10 15-5 2-9-13-6 7-4 10-5-2 5-12 7-8-2-9-5 4-4-3z"
+                fill="#ffc800"
+                stroke="#8a5a00"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="badge" id="aim-badge">1</span>
+          </div>
+        </button>
+
+        <button
+          class="dock-item"
+          type="button"
+          data-open="win-browser"
+          title="Safari"
+        >
+          <span
+            style="
+              display: grid;
+              place-items: center;
+              width: 44px;
+              height: 44px;
+              font-size: 26px;
+            "
+            >🧭</span
+          >
+        </button>
+
+        <button
+          class="dock-item"
+          type="button"
+          data-open="win-photobooth"
+          title="Photo Booth"
+        >
+          <svg class="dock-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <rect
+              x="6"
+              y="18"
+              width="52"
+              height="32"
+              rx="6"
+              fill="#cbd5e1"
+              stroke="#475569"
+              stroke-width="2"
+            />
+            <circle
+              cx="32"
+              cy="34"
+              r="11"
+              fill="#0f172a"
+              stroke="#fff"
+              stroke-width="2"
+            />
+            <circle cx="32" cy="34" r="6" fill="#3b82f6" />
+          </svg>
+        </button>
+
+        <button
+          class="dock-item"
+          type="button"
+          data-open="win-music"
+          title="iTunes"
+        >
+          <svg class="dock-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <circle
+              cx="32"
+              cy="32"
+              r="22"
+              fill="#3b82f6"
+              stroke="#1e4e8c"
+              stroke-width="2"
+            />
+            <path
+              d="M27 42 V22 l15-3 v17"
+              fill="none"
+              stroke="#fff"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="24" cy="42" r="4" fill="#fff" />
+            <circle cx="39" cy="37" r="4" fill="#fff" />
+          </svg>
+        </button>
+
+        <div class="dock-divider"></div>
+
+        <button
+          class="dock-item"
+          type="button"
+          data-open="win-notes"
+          title="Notes"
+        >
+          <svg class="dock-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <rect
+              x="12"
+              y="8"
+              width="40"
+              height="48"
+              rx="3"
+              fill="#fffdf0"
+              stroke="#7c8898"
+              stroke-width="2"
+            />
+            <line
+              x1="18"
+              y1="22"
+              x2="46"
+              y2="22"
+              stroke="#94a3b8"
+              stroke-width="2"
+            />
+            <line
+              x1="18"
+              y1="32"
+              x2="46"
+              y2="32"
+              stroke="#94a3b8"
+              stroke-width="2"
+            />
+            <line
+              x1="18"
+              y1="42"
+              x2="38"
+              y2="42"
+              stroke="#94a3b8"
+              stroke-width="2"
+            />
+          </svg>
+        </button>
+      </div>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
